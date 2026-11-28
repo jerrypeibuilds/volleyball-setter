@@ -18,6 +18,8 @@ let gameState = {
   showPenetrationRoute: true,      // 是否显示插上路线
   isAnimating: false,              // 是否正在播放动画
   isOriginalPosition: true,        // 是否显示原始站位
+  attackZone: 4,                   // 接应在发球击球后的跑位目标
+  attackOptionsOpen: false,
   customNames: {}                  // 用户自定义球员名字 (key: player-base-X)
 };
 
@@ -47,6 +49,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initial = 'index';
   }
   showPage(initial);
+  if (initial === 'setter' && new URLSearchParams(location.search).get('formation') === 'opposite-right') {
+    setAttackZone(2);
+    togglePosition();
+  }
 });
 
 // ========== 语言切换 ==========
@@ -108,6 +114,7 @@ function goBack() {
  * 初始化二传插上页面
  */
 function initSetterPage() {
+  gameState.attackOptionsOpen = false;
   console.log('初始化二传插上页面');
   
   // 重置状态 (但不重置 rotationOffset，保留用户的选择)
@@ -187,6 +194,8 @@ function renderPlayers() {
     if (gameState.isOriginalPosition) {
       // 原始站位：使用标准位置坐标
       coords = getPositionCoords(player.position);
+    } else if (gameState.setterPosition === 1 && gameState.attackZone === 2) {
+      coords = OPPOSITE_RIGHT_FORMATION[player.id] || player.coords;
     } else {
       // 实际接发球站位：使用计算后的坐标（含插上等）
       coords = player.coords;
@@ -301,36 +310,21 @@ function updateUI() {
     }
   }
   
-  // 更新发球图标和实际站位文字
-  const serveIndicator = document.getElementById('serve-indicator');
-  const actualPosLabel = document.getElementById('actual-pos-label');
+  const attackControl = document.getElementById('attack-control');
+  attackControl.hidden = !gameState.isOriginalPosition || gameState.setterPosition !== 1;
+  const expanded = gameState.attackOptionsOpen;
+  document.getElementById('serve-indicator').setAttribute('aria-expanded', String(expanded));
+  const options = document.getElementById('attack-options');
+  options.hidden = !expanded;
+  options.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.zone) === gameState.attackZone));
+  });
+  const phaseLabel = document.getElementById('actual-pos-label');
+  phaseLabel.textContent = gameState.setterPosition === 1
+    ? phaseLabel.dataset.afterServe
+    : phaseLabel.dataset.receive;
+  phaseLabel.style.display = gameState.isOriginalPosition ? 'none' : 'inline';
 
-  if (gameState.isOriginalPosition) {
-    // 原始站位模式：隐藏实际站位文字，根据条件显示反轮图标
-    if (actualPosLabel) {
-      actualPosLabel.style.display = 'none';
-    }
-
-    if (serveIndicator) {
-      if (gameState.setterPosition === 1) {
-        serveIndicator.style.display = 'inline';
-        serveIndicator.onclick = function() {
-          showModal();
-        };
-      } else {
-        serveIndicator.style.display = 'none';
-      }
-    }
-  } else {
-    // 实际接发球站位模式：显示实际站位文字，隐藏反轮图标
-    if (actualPosLabel) {
-      actualPosLabel.style.display = 'inline';
-    }
-    if (serveIndicator) {
-      serveIndicator.style.display = 'none';
-    }
-  }
-  
   // 更新按钮状态
   updateButtonStates();
   
@@ -433,6 +427,7 @@ function prevRotation() {
  * 播放轮转动画（实际不再播放动画，直接跳转）
  */
 function playRotationAnimation(nextRot) {
+  gameState.attackOptionsOpen = false;
   // 重置为原始站位模式
   gameState.isOriginalPosition = true;
   
@@ -626,6 +621,7 @@ function drawArrowHead(ctx, endX, endY, controlX, controlY) {
  * 切换原始站位/实际接发球站位
  */
 function togglePosition() {
+  gameState.attackOptionsOpen = false;
   // 切换状态
   gameState.isOriginalPosition = !gameState.isOriginalPosition;
   
@@ -673,20 +669,14 @@ function updateCourtLabels() {
   }
 }
 
-// ========== 模态框控制 ==========
-
-function showModal() {
-  const modal = document.getElementById('rotation-modal');
-  if (modal) {
-    modal.classList.add('show');
-  }
+function toggleAttackOptions() {
+  gameState.attackOptionsOpen = !gameState.attackOptionsOpen;
+  updateUI();
 }
 
-function closeModal() {
-  const modal = document.getElementById('rotation-modal');
-  if (modal) {
-    modal.classList.remove('show');
-  }
+function setAttackZone(zone) {
+  gameState.attackZone = zone;
+  updateUI();
 }
 
 // ========== 窗口大小调整 ==========

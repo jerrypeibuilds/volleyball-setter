@@ -208,8 +208,14 @@
         <div class="rotation-info">
           <span class="rotation-label">当前轮次：</span>
           <span class="rotation-value" id="rotation-display">第 1 轮</span>
-          <span class="serve-icon" id="serve-indicator" style="display: none;">反轮</span>
-          <span class="actual-pos-label" id="actual-pos-label" style="display: none;">实际接发球站位</span>
+          <div class="attack-control" id="attack-control" hidden>
+            <button type="button" class="serve-icon" id="serve-indicator" aria-expanded="false" aria-controls="attack-options" onclick="toggleAttackOptions()">反轮</button>
+            <div class="attack-options" id="attack-options" role="group" aria-label="接应进攻位置" hidden>
+              <button type="button" data-zone="4" aria-pressed="false" onclick="setAttackZone(4)">留在 4 号位</button>
+              <button type="button" data-zone="2" aria-pressed="false" onclick="setAttackZone(2)">跑到 2 号位</button>
+            </div>
+          </div>
+          <span class="actual-pos-label" id="actual-pos-label" data-after-serve="发球击球后跑位" data-receive="实际接发球站位" style="display: none;">实际接发球站位</span>
         </div>
       </div>
 
@@ -267,7 +273,7 @@
         <!-- 站位切换按钮 -->
         <div class="button-row" style="margin-top: 1.25rem;">
           <div class="btn btn-control btn-secondary" id="toggle-position-btn" onclick="togglePosition()">
-            变化 ➜
+            开始变化 ➜
           </div>
         </div>
       </div>
@@ -291,21 +297,6 @@
       <!-- 规则说明按钮 -->
       <div class="help-button" onclick="goToTutorial()" style="display: none;">
         <span>❓ 查看规则说明</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 反轮解释模态框 -->
-  <div id="rotation-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <span class="modal-icon">🏐</span>
-        <span class="modal-title">什么是反轮？</span>
-        <span class="close-modal" onclick="closeModal()">×</span>
-      </div>
-      <div class="modal-body">
-        <p>反轮是指在排球轮转中，<strong>接应</strong>轮转到了前排的<strong>4号位</strong>。</p>
-        <p>所以<strong>接发球时</strong>他需要在<strong>4号位</strong>进攻。</p>
       </div>
     </div>
   </div>
@@ -352,7 +343,7 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="js/rotation.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/rotation.js?v=a014cfa29a"></script>
+  <script src="js/app.js?v=603599df9d"></script>
 </body>
 </html>

@@ -288,8 +288,14 @@
         <div class="rotation-info">
           <span class="rotation-label">Rotation: </span>
           <span class="rotation-value" id="rotation-display">Round 1</span>
-          <span class="serve-icon" id="serve-indicator" style="display: none;">Pipe</span>
-          <span class="actual-pos-label" id="actual-pos-label" style="display: none;">Receive Formation</span>
+          <div class="attack-control" id="attack-control" hidden>
+            <button type="button" class="serve-icon" id="serve-indicator" aria-expanded="false" aria-controls="attack-options" onclick="toggleAttackOptions()">Opposite in 4</button>
+            <div class="attack-options" id="attack-options" role="group" aria-label="Opposite attack position" hidden>
+              <button type="button" data-zone="4" aria-pressed="false" onclick="setAttackZone(4)">Stay in 4</button>
+              <button type="button" data-zone="2" aria-pressed="false" onclick="setAttackZone(2)">Run to 2</button>
+            </div>
+          </div>
+          <span class="actual-pos-label" id="actual-pos-label" data-after-serve="After serve contact" data-receive="Receive Formation" style="display: none;">Receive Formation</span>
         </div>
       </div>
 
@@ -340,21 +346,6 @@
     </div>
   </div>
 
-  <!-- Back Rotation Modal -->
-  <div id="rotation-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <span class="modal-icon">🏐</span>
-        <span class="modal-title">What is Pipe Rotation?</span>
-        <span class="close-modal" onclick="closeModal()">×</span>
-      </div>
-      <div class="modal-body">
-        <p>Pipe rotation means the <strong>Opposite</strong> has rotated to <strong>position 4</strong> in the front row.</p>
-        <p>So when <strong>receiving serve</strong>, they attack from <strong>position 4</strong>.</p>
-      </div>
-    </div>
-  </div>
-
   <!-- Starting Position Modal -->
   <div id="start-pos-modal" class="modal">
     <div class="modal-content modal-picker">
@@ -391,7 +382,7 @@
     </div>
   </div>
 
-  <script src="js/rotation.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/rotation.js?v=21fb0f65e1"></script>
+  <script src="js/app.js?v=065c56103a"></script>
 </body>
 </html>

@@ -433,6 +433,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 0.6rem;
   background-color: #FFFFFF;
   border-radius: 1rem;
   padding: 1.5rem;
@@ -451,21 +453,51 @@ body {
   margin-left: 1rem;
 }
 
-.serve-icon {
+.attack-control:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
   margin-left: 1rem;
-  font-size: 1.75rem;
-  color: #FF9800;
-  font-weight: bold;
-  cursor: pointer;          /* ⚡️ 变成手型 */
-  border-bottom: 2px dashed #FF9800; /* ⚡️ 虚线下划线暗示可点击 */
-  padding-bottom: 2px;
-  transition: all 0.3s ease;
 }
 
-.serve-icon:hover {
+.serve-icon {
+  font: inherit;
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #ad5500;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed currentColor;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.serve-icon:hover,
+.serve-icon[aria-expanded="true"] {
   transform: scale(1.1);
-  color: #F57C00;
-  border-bottom-color: #F57C00;
+}
+
+.attack-options:not([hidden]) {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.attack-options button {
+  padding: 0.35rem 0.75rem;
+  min-height: 32px;
+  border: 1px solid #e3c7a9;
+  border-radius: 0.6rem;
+  background: white;
+  color: #714523;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.attack-options button[aria-pressed="true"] {
+  border-color: #984800;
+  background: #984800;
+  color: white;
 }
 
 /* 新增：实际站位文字样式 */

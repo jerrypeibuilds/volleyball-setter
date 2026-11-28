@@ -192,6 +192,15 @@ const ACTUAL_POSITIONS = {
   }
 };
 
+// 反轮选「接应跑到 2 号位」时，发球击球后各球员的落点（场地百分比）。
+const OPPOSITE_RIGHT_FORMATION = {
+  'player-base-2': { x: 16.5, y: 61.9 },
+  'player-base-3': { x: 11.7, y: 13 },
+  'player-base-4': { x: 91.1, y: 35.3 },
+  'player-base-5': { x: 52.4, y: 77.3 },
+  'player-base-6': { x: 85.4, y: 72.3 }
+};
+
 /**
  * 二传插上后的目标位置（前排传球位置）
  */

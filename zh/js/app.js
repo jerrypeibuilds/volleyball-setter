@@ -563,7 +563,7 @@ function drawPenetrationArrow(position) {
   // 绘制虚线箭头
   ctx.beginPath();
   ctx.setLineDash([10, 5]);
-  ctx.strokeStyle = '#FF9800';
+  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--action').trim();
   ctx.lineWidth = 4;
 
   // 绘制贝塞尔曲线
@@ -592,7 +592,7 @@ function drawArrowHead(ctx, endX, endY, controlX, controlY) {
 
   ctx.save();
   ctx.setLineDash([]);
-  ctx.fillStyle = '#FF9800';
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--action').trim();
   ctx.beginPath();
 
   // 箭头中心点

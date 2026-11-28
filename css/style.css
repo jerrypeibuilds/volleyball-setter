@@ -5,6 +5,16 @@
  */
 
 /* ========== 全局样式 ========== */
+:root {
+  --navy: #172e4b;
+  --action: #285477;
+  --page: #eef2f5;
+  --court: #d8e5eb;
+  --court-line: #597080;
+  --player: #405b70;
+  --hitter: #cdb995;
+}
+
 
 * {
   margin: 0;
@@ -18,7 +28,7 @@ html {
 }
 
 body {
-  background-color: #FFF5F7;
+  background-color: var(--page);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   font-size: 0.875rem; /* 14px */
   color: #333333;
@@ -70,7 +80,7 @@ body {
 }
 
 .nav-back span {
-  color: #FF6B9D;
+  color: var(--action);
   font-size: 0.875rem;
   font-weight: 500;
 }
@@ -89,7 +99,7 @@ body {
 
 .index-container {
   justify-content: center;
-  background: linear-gradient(135deg, #FFF5F7 0%, #FFE8EE 100%);
+  background: linear-gradient(135deg, var(--page) 0%, #e1eaf0 100%);
 }
 
 .header-decoration {
@@ -120,7 +130,7 @@ body {
 .main-title {
   font-size: 3.5rem;
   font-weight: bold;
-  color: #C44569;
+  color: var(--navy);
   margin-bottom: 1.25rem;
   text-align: center;
   letter-spacing: 0.25rem;
@@ -171,14 +181,14 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+  background: linear-gradient(135deg, var(--action) 0%, var(--navy) 100%);
   color: #FFFFFF;
 }
 
 .btn-primary:hover {
   opacity: 0.9;
   transform: translateY(-0.125rem);
-  box-shadow: 0 0.375rem 1rem rgba(255, 107, 157, 0.3);
+  box-shadow: 0 0.375rem 1rem rgba(33, 66, 89, 0.3);
 }
 
 .btn-primary:active {
@@ -188,12 +198,12 @@ body {
 
 .btn-secondary {
   background-color: #FFFFFF;
-  color: #FF6B9D;
-  border: 0.125rem solid #FF6B9D;
+  color: var(--action);
+  border: 0.125rem solid var(--action);
 }
 
 .btn-secondary:hover {
-  background-color: #FFF5F7;
+  background-color: var(--page);
 }
 
 .btn-secondary:active {
@@ -252,7 +262,7 @@ body {
 }
 
 .highlight-text {
-  color: #FF6B9D;
+  color: var(--action);
   font-weight: bold;
   font-size: 2rem;
   text-align: center;
@@ -265,8 +275,8 @@ body {
   display: flex;
   align-items: center;
   padding: 1.5rem 2rem;
-  background-color: #FFF9E6;
-  border-left: 0.375rem solid #FF9800;
+  background-color: #e4eef3;
+  border-left: 0.375rem solid var(--action);
   border-radius: 0.5rem;
   margin: 1.25rem 0;
   width: 100%;
@@ -301,12 +311,12 @@ body {
 .page-title .title {
   font-size: 2.75rem;
   font-weight: bold;
-  color: #C44569;
+  color: var(--navy);
   text-align: center;
 }
 
 .position-diagram {
-  background-color: #E8F5E9;
+  background-color: var(--court);
   border-radius: 1rem;
   padding: 1.875rem;
   margin: 1.25rem 0;
@@ -333,9 +343,9 @@ body {
   font-size: 2rem;
   font-weight: bold;
   color: #FFFFFF;
-  background-color: #FF6B9D;
+  background-color: var(--action);
   border-radius: 50%;
-  box-shadow: 0 0.25rem 0.75rem rgba(255, 107, 157, 0.3);
+  box-shadow: 0 0.25rem 0.75rem rgba(33, 66, 89, 0.3);
 }
 
 .position-name {
@@ -361,7 +371,7 @@ body {
   background-color: #F5F5F5;
   border-radius: 0.75rem;
   padding: 1.5rem;
-  border-left: 0.375rem solid #FF6B9D;
+  border-left: 0.375rem solid var(--action);
 }
 
 .compare-title {
@@ -397,7 +407,7 @@ body {
   height: 3rem;
   line-height: 3rem;
   text-align: center;
-  background-color: #FF6B9D;
+  background-color: var(--action);
   color: #FFFFFF;
   border-radius: 50%;
   font-size: 1.5rem;
@@ -435,7 +445,7 @@ body {
   justify-content: center;
   flex-wrap: wrap;
   row-gap: 0.6rem;
-  background-color: #FFFFFF;
+  background-color: var(--navy);
   border-radius: 1rem;
   padding: 1.5rem;
   box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
@@ -443,13 +453,13 @@ body {
 
 .rotation-label {
   font-size: 1.75rem;
-  color: #666666;
+  color: #c5d5df;
 }
 
 .rotation-value {
   font-size: 2.25rem;
   font-weight: bold;
-  color: #FF6B9D;
+  color: #f6f9fb;
   margin-left: 1rem;
 }
 
@@ -464,7 +474,7 @@ body {
   font: inherit;
   font-size: 1.75rem;
   font-weight: bold;
-  color: #ad5500;
+  color: #deebf3;
   background: transparent;
   border: 0;
   border-bottom: 2px dashed currentColor;
@@ -485,18 +495,18 @@ body {
 .attack-options button {
   padding: 0.35rem 0.75rem;
   min-height: 32px;
-  border: 1px solid #e3c7a9;
+  border: 1px solid #bacbd6;
   border-radius: 0.6rem;
   background: white;
-  color: #714523;
+  color: var(--navy);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 .attack-options button[aria-pressed="true"] {
-  border-color: #984800;
-  background: #984800;
+  border-color: #416a89;
+  background: #416a89;
   color: white;
 }
 
@@ -504,10 +514,10 @@ body {
 .actual-pos-label {
   margin-left: 1.5rem;          /* 增加左侧间距 */
   font-size: 1.75rem;           /* ⚡️ 加大字号，与左侧“当前轮次”保持平衡 */
-  color: #C44569;               /* 深粉色，与标题主色调一致 */
+  color: #d7e4ed;
   font-weight: 800;             /* 特粗体，增加分量感 */
   letter-spacing: 0.1rem;       /* 增加字间距，更具设计感 */
-  text-shadow: 0 1px 2px rgba(196, 69, 105, 0.1); /* 轻微文字投影，增加质感 */
+  text-shadow: 0 1px 2px rgba(33, 66, 89, 0.1); /* 轻微文字投影，增加质感 */
   padding-bottom: 2px;
   animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* ⚡️ 弹性滑入动画 */
   white-space: nowrap;          /* 防止换行 */
@@ -594,7 +604,7 @@ body {
 }
 
 .modal-body strong {
-  color: #FF9800;
+  color: var(--action);
 }
 
 /* ========== 球场样式 ========== */
@@ -621,7 +631,7 @@ body {
   position: relative;
   width: 100%;
   padding-top: 75%; /* 高宽比 3:4，横向球场 */
-  background-color: #E8F5E9;
+  background-color: var(--court);
   border-radius: 0.25rem;       /* ⚡️ 方案A：微圆角 */
   box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
   overflow: hidden;
@@ -648,10 +658,10 @@ body {
   left: 3%;
   right: 3%;
   bottom: 2%;
-  border-left: 3px solid #666;    /* 左侧竖线 */
-  border-right: 3px solid #666;   /* 右侧竖线 */
-  border-bottom: 3px solid #666;  /* 底部横线 (原本隐藏，现在根据需要显示/隐藏，这里保留实线) */
-  /* border-top: 3px solid #666;     ⚡️ 移除原来的上边框，交给 .net 元素来画更酷的球网 */
+  border-left: 3px solid var(--court-line);    /* 左侧竖线 */
+  border-right: 3px solid var(--court-line);   /* 右侧竖线 */
+  border-bottom: 3px solid var(--court-line);  /* 底部横线 (原本隐藏，现在根据需要显示/隐藏，这里保留实线) */
+  /* border-top: 3px solid var(--court-line);     ⚡️ 移除原来的上边框，交给 .net 元素来画更酷的球网 */
   border-radius: 0.25rem;
   pointer-events: none;
   z-index: 1;
@@ -696,7 +706,7 @@ body {
   right: 3.5%;                      /* ⚡️ 稍微缩进，不硬撞边框 (原 3%) */
   top: 50%;
   height: 2px;
-  background-color: #666;           /* 实线：和边界线颜色一致 */
+  background-color: var(--court-line);           /* 实线：和边界线颜色一致 */
   border-radius: 1px;               /* ⚡️ 给线条端点加圆润 */
   z-index: 5;
   pointer-events: none;
@@ -734,7 +744,7 @@ body {
 .edit-hint {
   text-align: center;
   font-size: 1.1rem;
-  color: #FF6B9D;
+  color: var(--action);
   margin: 0.5rem auto 0;
   opacity: 0.9;
   user-select: none;
@@ -766,36 +776,32 @@ body {
   caret-color: #FFFFFF;
 }
 
-/* 二传特殊样式 */
+/* 前排主攻使用沙金，深色文字在浅色圆钮上保持清晰。 */
 .player-setter {
-  background: linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
-  box-shadow: 0 0.375rem 1.25rem rgba(255, 193, 7, 0.5);
-  border: 3px solid #fff;       /* ⚡️ 增加白边，提升质感 */
+  background: var(--hitter);
+  border: 3px solid white;
+  box-shadow: 0 0.2rem 0.6rem rgba(33, 54, 68, 0.2);
   z-index: 25;
-  animation: pulse 2s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    box-shadow: 0 0.375rem 1.25rem rgba(255, 193, 7, 0.5);
-  }
-  50% {
-    box-shadow: 0 0.375rem 1.875rem rgba(255, 193, 7, 0.8);
-  }
+.player-setter .player-role,
+.player-setter .player-name-input {
+  color: var(--navy);
+  caret-color: var(--navy);
 }
 
 /* 其他球员 */
 .player-other {
   /* ⚡️ 改为深蓝灰色渐变，增加对比度 */
-  background: linear-gradient(135deg, #90A4AE 0%, #546E7A 100%);
+  background: var(--player);
   box-shadow: 0 0.25rem 0.75rem rgba(55, 71, 79, 0.3);
   border: 3px solid #fff;       /* ⚡️ 增加白边，提升质感 */
 }
 
 /* 二传起始位置虚影 */
 .player-shadow {
-  background: rgba(255, 213, 79, 0.3);
-  border: 0.1875rem dashed #FFD54F;
+  background: rgba(205, 185, 149, 0.3);
+  border: 0.1875rem dashed var(--hitter);
   z-index: 15;
 }
 
@@ -883,9 +889,9 @@ body {
   left: 0;
   right: 0;
   height: 50px;
-  /* background: rgba(255, 107, 157, 0.05);  去掉背景色，只留边框更清爽 */
-  border-top: 2px solid #FF6B9D;
-  border-bottom: 2px solid #FF6B9D;
+  /* background: rgba(33, 66, 89, 0.05);  去掉背景色，只留边框更清爽 */
+  border-top: 2px solid var(--action);
+  border-bottom: 2px solid var(--action);
   pointer-events: none;
   z-index: 2;
   box-sizing: border-box;
@@ -926,7 +932,7 @@ body {
 }
 
 .wheel-item.active {
-  color: #C44569;
+  color: var(--navy);
   font-size: 2.2rem; /* 选中项更大 */
   transform: scale(1.1);
   opacity: 1;
@@ -941,20 +947,20 @@ body {
 .btn-small {
   width: 100%;
   border-radius: 12px; /* 更圆润 */
-  box-shadow: 0 4px 10px rgba(255, 107, 157, 0.3);
+  box-shadow: 0 4px 10px rgba(33, 66, 89, 0.3);
   margin-top: 1rem;
 }
 
 /* 可点击的标题样式 */
 .rotation-value.clickable {
   cursor: pointer;
-  border-bottom: 2px dashed #FF6B9D;
+  border-bottom: 2px dashed currentColor;
   transition: all 0.3s ease;
 }
 
 .rotation-value.clickable:hover {
-  color: #E91E63;
-  border-bottom-color: #E91E63;
+  color: #ffffff;
+  border-bottom-color: #ffffff;
   transform: scale(1.05);
 }
 
@@ -1054,7 +1060,7 @@ body {
 }
 
 input:checked + .slider {
-  background-color: #FF6B9D;
+  background-color: var(--action);
 }
 
 input:checked + .slider:before {
@@ -1070,8 +1076,8 @@ input:checked + .slider:before {
   line-height: 5rem;
   text-align: center;
   background-color: #FFFFFF;
-  color: #FF6B9D;
-  border: 0.125rem solid #FF6B9D;
+  color: var(--action);
+  border: 0.125rem solid var(--action);
   border-radius: 2.5rem;
   font-size: 1.75rem;
   margin-bottom: 2.5rem;
@@ -1080,7 +1086,7 @@ input:checked + .slider:before {
 }
 
 .help-button:hover {
-  background-color: #FFF5F7;
+  background-color: var(--page);
 }
 
 .help-button:active {
@@ -1179,12 +1185,12 @@ input:checked + .slider:before {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #FF6B9D 0%, #C44569 100%);
+  background: linear-gradient(135deg, var(--action) 0%, var(--navy) 100%);
   color: #FFFFFF;
   font-size: 1.1rem;
   font-weight: bold;
   border-radius: 1.125rem;      /* 药丸形 */
-  box-shadow: 0 0.25rem 0.75rem rgba(196, 69, 105, 0.35);
+  box-shadow: 0 0.25rem 0.75rem rgba(33, 66, 89, 0.35);
   cursor: pointer;
   user-select: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -1192,7 +1198,7 @@ input:checked + .slider:before {
 
 .lang-switch:hover {
   transform: scale(1.06);
-  box-shadow: 0 0.375rem 1rem rgba(196, 69, 105, 0.5);
+  box-shadow: 0 0.375rem 1rem rgba(33, 66, 89, 0.5);
 }
 
 .lang-switch:active {
@@ -1203,7 +1209,7 @@ input:checked + .slider:before {
 .seo-content {
   background: #FFFFFF;
   padding: 3.5rem 1.25rem 4.5rem;
-  border-top: 1px solid #FFE0E9;
+  border-top: 1px solid #d6e0e7;
 }
 
 .seo-content article {
@@ -1215,7 +1221,7 @@ input:checked + .slider:before {
 }
 
 .seo-content h2 {
-  color: #C44569;
+  color: var(--navy);
   font-size: 1.6rem;
   font-weight: bold;
   margin: 2.2rem 0 0.8rem;
@@ -1246,5 +1252,5 @@ input:checked + .slider:before {
 }
 
 .seo-content strong {
-  color: #C44569;
+  color: var(--navy);
 }

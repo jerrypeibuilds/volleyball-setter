@@ -409,7 +409,7 @@ function getAllPlayersPositions(rotation) {
       position: pos,
       role: isHighlight ? 'setter' : 'other', 
       name: roleName,
-      color: isHighlight ? '#FFD54F' : '#BDBDBD',
+      color: isHighlight ? 'var(--hitter)' : 'var(--player)',
       coords: actualCoords
     });
   }

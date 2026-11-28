@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Volleyball Rotation Visualizer – 5-1 System & Setter Penetration</title>
-  <meta name="description" content="Free interactive volleyball rotation tool. Visualize all 6 rotations of the 5-1 system, setter penetration paths and libero swaps, and rename players for your own team.">
+  <title>Volleyball Rotation Board</title>
+  <meta name="description" content="Free interactive volleyball rotation tool. Visualize all 6 rotations of the 5-1 system, player movement and libero swaps, and rename players for your own team.">
   <meta name="keywords" content="volleyball rotation, 5-1 rotation, setter penetration, volleyball positions, libero, volleyball rotation visualizer, volleyball lineup">
 
   <!-- Canonical & language alternates -->
@@ -15,12 +15,12 @@
 
   <!-- Open Graph / social share -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Volleyball Rotation Visualizer – 5-1 System & Setter Penetration">
+  <meta property="og:title" content="Volleyball Rotation Board">
   <meta property="og:description" content="Free interactive tool to visualize all 6 rotations of the 5-1 system, setter penetration and libero swaps. Rename players for your own team.">
   <meta property="og:url" content="https://jerrypeibuilds.github.io/volleyball-setter/">
-  <meta property="og:site_name" content="Volleyball Rotation Visualizer">
+  <meta property="og:site_name" content="Volleyball Rotation Board">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Volleyball Rotation Visualizer – 5-1 System & Setter Penetration">
+  <meta name="twitter:title" content="Volleyball Rotation Board">
   <meta name="twitter:description" content="Free interactive volleyball rotation tool: 5-1 system, setter penetration, libero swaps, custom player names.">
 
   <!-- Structured data: free web app -->
@@ -28,11 +28,11 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Volleyball Rotation Visualizer",
+    "name": "Volleyball Rotation Board",
     "url": "https://jerrypeibuilds.github.io/volleyball-setter/",
     "applicationCategory": "SportsApplication",
     "operatingSystem": "Web browser",
-    "description": "Free interactive volleyball rotation tool. Visualize all 6 rotations of the 5-1 system, setter penetration paths and libero swaps, and rename players for your own team.",
+    "description": "Free interactive volleyball rotation tool. Visualize all 6 rotations of the 5-1 system, player movement and libero swaps, and rename players for your own team.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -72,7 +72,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=e3fd4edbb5">
+  <link rel="stylesheet" href="css/style.css?v=7c6361681a">
 </head>
 <body>
   <!-- Language switch button (fixed top-right, visible on all pages) -->
@@ -86,7 +86,7 @@
       </div>
 
       <div class="title-wrapper fade-in">
-        <h1 class="main-title">Volleyball Rotation Guide</h1>
+        <h1 class="main-title">Volleyball Rotation Board</h1>
         <p class="subtitle"></p>
       </div>
 
@@ -114,7 +114,7 @@
         <p>The <strong>5‑1</strong> is the most common offensive system in competitive volleyball: one setter runs the offense for all six rotations, while the other five players attack. It gives a consistent setter and a strong, predictable offense — but it asks the setter to cover a lot of ground, especially when they rotate to the back row. This tool maps the 5‑1 rotation order and highlights the two outside hitters (OH1 / OH2), two middle blockers (MB1 / MB2), opposite (Opp), setter (S), and libero (L).</p>
 
         <h2>What Is Setter Penetration?</h2>
-        <p><strong>Setter penetration</strong> is when the setter, while in the back row, sprints up to the front-right area (around position 2–3) right after the serve to set the ball. Because the rules freeze players in alignment only until contact on serve, the setter can "penetrate" the moment the ball is served — getting to the net in time to run a fast, organized offense instead of being stuck in the back. The visualizer draws the penetration path for each back-row rotation so you can see the route and timing.</p>
+        <p><strong>Setter penetration</strong> is when the setter, while in the back row, sprints up to the front-right area (around position 2–3) right after the serve to set the ball. Because the rules freeze players in alignment only until contact on serve, the setter can "penetrate" the moment the ball is served — getting to the net in time to run a fast, organized offense instead of being stuck in the back.</p>
 
         <h2>Libero Substitution Explained</h2>
         <p>The <strong>libero</strong> is a back-row defensive specialist who wears a different jersey and cannot attack above the net or serve (in most rules). A common setup: the libero replaces whichever <strong>middle blocker</strong> rotates into the back row, then steps off when that middle rotates back to the front. In this tool, when a middle blocker rotates to the back row their spot is shown as the libero (L) — so you can track substitutions exactly as they happen on the court.</p>
@@ -123,7 +123,7 @@
         <ol>
           <li>Tap <strong>Start</strong> to open the court.</li>
           <li>Use <strong>Prev / Next</strong> to step through all six rotations.</li>
-          <li>Watch the <strong>setter (highlighted)</strong> and the penetration path on back-row rotations.</li>
+          <li>Select <strong>Move</strong> to see how the players reposition after the serve.</li>
           <li><strong>Tap any player to rename them</strong> with your real roster — your names are saved on your device.</li>
           <li>Switch between <strong>English and 中文</strong> anytime with the toggle in the top-right corner.</li>
         </ol>
@@ -132,7 +132,7 @@
         <h3>What is the 5‑1 in volleyball?</h3>
         <p>A system with one setter and five attackers across all six rotations. The single setter runs every play, keeping the offense consistent.</p>
         <h3>Where does the setter go in each rotation?</h3>
-        <p>When the setter is in the front row they set from near the net. When they rotate to the back row, they penetrate forward after the serve to reach the setting position — this tool shows the path for every rotation.</p>
+        <p>When the setter is in the front row they set from near the net. When they rotate to the back row, they penetrate forward after the serve to reach the setting position.</p>
         <h3>When can the setter penetrate?</h3>
         <p>Only after the ball is served. Before the serve, all players must hold a legal rotational alignment; once the serve is contacted, players can move freely.</p>
         <h3>Can the libero play in the front row?</h3>
@@ -308,16 +308,9 @@
           <div id="court-label-5" class="position-label" style="left: 16.7%; top: 74%;">5</div>
           <div id="court-label-6" class="position-label" style="left: 50%; top: 74%;">6</div>
 
-          <canvas id="penetration-canvas" class="penetration-canvas" width="600" height="800"></canvas>
           <div class="net"></div>
           <div id="players-container"></div>
 
-          <div id="setter-shadow" class="player player-shadow" style="display: none;">
-            <div class="player-content">
-              <span class="player-number" id="shadow-number"></span>
-              <span class="player-role">Start</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -382,7 +375,7 @@
     </div>
   </div>
 
-  <script src="js/rotation.js?v=e72140254c"></script>
-  <script src="js/app.js?v=16ae8756c7"></script>
+  <script src="js/rotation.js?v=5027682ff4"></script>
+  <script src="js/app.js?v=75a3349d4e"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="排球二传插上教学 - 帮助初高中女排学员理解二传插上技术">
-  <title>排球轮次站位教学 - 5-1阵型与二传插上可视化</title>
+  <meta name="description" content="帮助排球教练查看六轮站位，向队员演示发球后的跑位。">
+  <title>排球轮转板</title>
 
   <!-- Canonical & language alternates -->
   <link rel="canonical" href="https://jerrypeibuilds.github.io/volleyball-setter/zh/">
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://jerrypeibuilds.github.io/volleyball-setter/">
   <link rel="alternate" hreflang="x-default" href="https://jerrypeibuilds.github.io/volleyball-setter/">
 
-  <link rel="stylesheet" href="../css/style.css?v=e3fd4edbb5">
+  <link rel="stylesheet" href="../css/style.css?v=7c6361681a">
 </head>
 <body>
   <!-- 语言切换按钮（固定右上角，所有页面可见） -->
@@ -28,15 +28,15 @@
 
       <!-- 主标题 -->
       <div class="title-wrapper fade-in">
-        <h1 class="main-title">排球轮次站位教学</h1>
+        <h1 class="main-title">排球轮转板</h1>
         <p class="subtitle"></p>
       </div>
 
       <!-- 功能按钮组 -->
       <div class="button-group">
-        <!-- 开始学习按钮 -->
+        <!-- 开始按钮 -->
         <div class="btn btn-primary" onclick="goToSetter()">
-          <span>开始学习</span>
+          <span>开始</span>
         </div>
 
         <!-- 规则说明按钮 -->
@@ -186,10 +186,10 @@
         </div>
       </div>
 
-      <!-- 开始学习按钮 -->
+      <!-- 开始按钮 -->
       <div class="bottom-actions">
         <div class="btn btn-primary" onclick="goToSetter()">
-          <span>开始学习插上技术</span>
+          <span>开始</span>
         </div>
       </div>
     </div>
@@ -230,8 +230,6 @@
       <div id="court-label-5" class="position-label" style="left: 16.7%; top: 74%;">5</div>  <!-- 左后角 -->
       <div id="court-label-6" class="position-label" style="left: 50%; top: 74%;">6</div>  <!-- 中后 -->
           
-          <!-- Canvas用于绘制插上路线箭头 -->
-          <canvas id="penetration-canvas" class="penetration-canvas" width="600" height="800"></canvas>
 
           <!-- 球网 -->
           <div class="net"></div>
@@ -239,13 +237,6 @@
           <!-- 6个位置的球员（由JavaScript动态创建） -->
           <div id="players-container"></div>
 
-          <!-- 二传插上后的虚影 -->
-          <div id="setter-shadow" class="player player-shadow" style="display: none;">
-            <div class="player-content">
-              <span class="player-number" id="shadow-number"></span>
-              <span class="player-role">起始</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -277,22 +268,6 @@
           </div>
         </div>
       </div>
-
-      <!-- 开关设置 (已移除) -->
-      <!--
-      <div class="settings-panel card">
-        <div class="settings-title">
-          <span>显示设置</span>
-        </div>
-        <div class="switch-item">
-          <span class="switch-label">显示插上路线</span>
-          <label class="switch">
-            <input type="checkbox" id="route-switch" checked onchange="onRouteSwitch()">
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-      -->
 
       <!-- 规则说明按钮 -->
       <div class="help-button" onclick="goToTutorial()" style="display: none;">
@@ -343,7 +318,7 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="js/rotation.js?v=4e5199f209"></script>
-  <script src="js/app.js?v=e04ec18913"></script>
+  <script src="js/rotation.js?v=42d3145326"></script>
+  <script src="js/app.js?v=cf41416d0b"></script>
 </body>
 </html>

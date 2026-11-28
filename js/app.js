@@ -10,12 +10,7 @@ let gameState = {
   currentRotation: 1,              // 当前轮次 (1-6)
   rotationOffset: 0,               // 轮次偏移 (用户设置二传起始位置时改变)
   setterPosition: 2,               // 二传位置 (1-6)
-  isSetterFrontRow: true,          // 二传是否在前排
-  needsPenetration: false,         // 是否需要插上
-  statusText: '',                  // 状态提示文字
   players: [],                     // 所有球员数据
-  originalSetterCoords: {},        // 二传起始坐标
-  showPenetrationRoute: true,      // 是否显示插上路线
   isAnimating: false,              // 是否正在播放动画
   isOriginalPosition: true,        // 是否显示原始站位
   attackZone: 4,                   // 接应在发球击球后的跑位目标
@@ -41,7 +36,6 @@ function saveCustomNames() {
 
 // ========== 页面初始化 ==========
 document.addEventListener('DOMContentLoaded', function() {
-  console.log('排球二传插上教学 - Web版已加载');
   loadCustomNames();
   // 读取 hash，支持切换语言后停留在同一页面
   let initial = (location.hash || '').replace('#', '');
@@ -154,27 +148,8 @@ function initRotation() {
   const rotation = gameState.currentRotation;
   // 使用 effectiveRotation 获取实际的逻辑数据
   const effectiveRotation = getEffectiveRotation(rotation);
-
-  const setterPos = getSetterPosition(effectiveRotation);
-  const isFrontRow = isSetterInFrontRow(setterPos);
-  const needsPen = needsPenetration(setterPos);
-  const statusText = getStatusText(effectiveRotation, setterPos, isFrontRow);
-  const players = getAllPlayersPositions(effectiveRotation);
-
-  gameState.setterPosition = setterPos;
-  gameState.isSetterFrontRow = isFrontRow;
-  gameState.needsPenetration = needsPen;
-  gameState.statusText = statusText;
-  gameState.players = players;
-  gameState.originalSetterCoords = getPositionCoords(setterPos);
-
-  console.log('当前状态：', {
-    displayRotation: rotation,
-    effectiveRotation: effectiveRotation,
-    setterPos,
-    isFrontRow,
-    needsPen
-  });
+  gameState.setterPosition = getSetterPosition(effectiveRotation);
+  gameState.players = getAllPlayersPositions(effectiveRotation);
 }
 
 /**
@@ -327,18 +302,6 @@ function updateUI() {
 
   // 更新按钮状态
   updateButtonStates();
-  
-  // 更新虚影显示
-  updateShadow();
-  
-  // 绘制插上路线（只在实际接发球站位模式下显示）
-  if (gameState.needsPenetration && gameState.showPenetrationRoute && !gameState.isOriginalPosition) {
-     clearCanvas();
-  } else if (gameState.needsPenetration && gameState.showPenetrationRoute && gameState.isOriginalPosition) {
-    clearCanvas();
-  } else {
-    clearCanvas();
-  }
 }
 
 /**
@@ -367,21 +330,6 @@ function updateButtonStates() {
         nextBtnText.textContent = gameState.currentRotation === 6 ? 'Restart' : 'Next ▶';
       }
     }
-  }
-}
-
-/**
- * 更新虚影显示
- */
-function updateShadow() {
-  const shadow = document.getElementById('setter-shadow');
-  if (!shadow) return;
-  
-  // 只在实际接发球站位模式下显示虚影
-  if (!gameState.isOriginalPosition && gameState.needsPenetration && gameState.showPenetrationRoute) {
-    shadow.style.display = 'none';
-  } else {
-    shadow.style.display = 'none';
   }
 }
 
@@ -446,173 +394,10 @@ function playRotationAnimation(nextRot) {
   // 更新轮次
   gameState.currentRotation = nextRot;
   
-  // 计算新位置 (使用偏移后的逻辑轮次)
-  const effectiveRotation = getEffectiveRotation(nextRot);
-  const newSetterPos = getSetterPosition(effectiveRotation);
-  const newPlayers = getAllPlayersPositions(effectiveRotation);
-  
-  gameState.players = newPlayers;
-  
-  // 立即更新球员位置
+  initRotation();
   renderPlayers();
-
-  // 立即执行后续逻辑，不延迟
-  afterRotation(effectiveRotation, newSetterPos);
-}
-
-/**
- * 轮转完成后的处理
- */
-function afterRotation(rotation, setterPos) {
-  // rotation 参数已经是 effectiveRotation
-  const isFrontRow = isSetterInFrontRow(setterPos);
-  const needsPen = needsPenetration(setterPos);
-  const statusText = getStatusText(rotation, setterPos, isFrontRow);
-
-  gameState.setterPosition = setterPos;
-  gameState.isSetterFrontRow = isFrontRow;
-  gameState.needsPenetration = needsPen;
-  gameState.statusText = statusText;
-  gameState.originalSetterCoords = getPositionCoords(setterPos);
-
-  // 直接结束，不播放插上动画
   gameState.isAnimating = false;
-  
-  // 更新UI (必须在 isAnimating = false 之后调用，否则第1轮的可点击状态无法激活)
   updateUI();
-  updateButtonStates();
-}
-
-/**
- * 播放插上动画
- */
-function playPenetrationAnimation(position) {
-  const route = getPenetrationRoute(position);
-  if (!route) {
-    gameState.isAnimating = false;
-    updateButtonStates();
-    return;
-  }
-
-  // 找到二传球员元素
-  const setterEl = document.querySelector('.player-setter');
-  if (!setterEl) {
-    gameState.isAnimating = false;
-    updateButtonStates();
-    return;
-  }
-
-  // 移动到目标位置
-  const targetPos = SETTER_TARGET_POSITION;
-  setterEl.style.left = targetPos.x + '%';
-  setterEl.style.top = targetPos.y + '%';
-
-  // 动画完成
-  setTimeout(() => {
-    gameState.isAnimating = false;
-    updateButtonStates();
-    console.log('插上动画完成');
-  }, 1100);
-}
-
-// ========== Canvas绘制函数 ==========
-
-/**
- * 清空Canvas
- */
-function clearCanvas() {
-  const canvas = document.getElementById('penetration-canvas');
-  if (!canvas) return;
-  
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-}
-
-/**
- * 绘制插上路线箭头
- */
-function drawPenetrationArrow(position) {
-  const route = getPenetrationRoute(position);
-  if (!route) return;
-
-  const canvas = document.getElementById('penetration-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  
-  // 获取canvas实际尺寸
-  const rect = canvas.getBoundingClientRect();
-  const width = rect.width;
-  const height = rect.height;
-  
-  // 设置canvas内部尺寸
-  canvas.width = width;
-  canvas.height = height;
-
-  // 清空画布
-  ctx.clearRect(0, 0, width, height);
-
-  // 将百分比坐标转换为像素坐标
-  const startX = (route.start.x / 100) * width;
-  const startY = (route.start.y / 100) * height;
-  const endX = (route.end.x / 100) * width;
-  const endY = (route.end.y / 100) * height;
-  const controlX = (route.control.x / 100) * width;
-  const controlY = (route.control.y / 100) * height;
-
-  // 绘制虚线箭头
-  ctx.beginPath();
-  ctx.setLineDash([10, 5]);
-  ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--action').trim();
-  ctx.lineWidth = 4;
-
-  // 绘制贝塞尔曲线
-  ctx.moveTo(startX, startY);
-  ctx.quadraticCurveTo(controlX, controlY, endX, endY);
-  ctx.stroke();
-
-  // 绘制箭头头部
-  drawArrowHead(ctx, endX, endY, controlX, controlY);
-
-  console.log('绘制插上路线箭头完成');
-}
-
-/**
- * 绘制箭头头部
- */
-function drawArrowHead(ctx, endX, endY, controlX, controlY) {
-  // 计算箭头方向
-  const dx = endX - controlX;
-  const dy = endY - controlY;
-  const angle = Math.atan2(dy, dx);
-
-  // 箭头参数
-  const headLength = 20;
-  const headAngle = Math.PI / 6;
-
-  ctx.save();
-  ctx.setLineDash([]);
-  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--action').trim();
-  ctx.beginPath();
-
-  // 箭头中心点
-  ctx.moveTo(endX, endY);
-  
-  // 箭头左侧
-  ctx.lineTo(
-    endX - headLength * Math.cos(angle - headAngle),
-    endY - headLength * Math.sin(angle - headAngle)
-  );
-  
-  // 箭头右侧
-  ctx.lineTo(
-    endX - headLength * Math.cos(angle + headAngle),
-    endY - headLength * Math.sin(angle + headAngle)
-  );
-  
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
 }
 
 // ========== 开关控制函数 ==========
@@ -678,16 +463,6 @@ function setAttackZone(zone) {
   gameState.attackZone = zone;
   updateUI();
 }
-
-// ========== 窗口大小调整 ==========
-window.addEventListener('resize', function() {
-  // 重新绘制箭头（如果需要）
-  if (currentPage === 'setter' && gameState.needsPenetration && gameState.showPenetrationRoute) {
-    setTimeout(() => {
-      drawPenetrationArrow(gameState.setterPosition);
-    }, 100);
-  }
-});
 
 // ========== 开轮设置模态框控制 ==========
 

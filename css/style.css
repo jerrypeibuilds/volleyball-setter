@@ -148,21 +148,6 @@ body {
   margin-bottom: 3.75rem;
 }
 
-.footer-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  animation: fadeIn 1s ease 0.5s both;
-}
-
-.info-text {
-  font-size: 1.5rem;
-  color: #999999;
-  text-align: center;
-  line-height: 1.8;
-}
-
 /* ========== 按钮通用样式 ========== */
 
 .btn {
@@ -429,8 +414,70 @@ body {
 
 /* ========== 二传插上主页面样式 ========== */
 
-.setter-container {
-  padding-top: 5rem;
+.container.setter-container {
+  padding-top: 0;
+}
+
+.board-header {
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.6rem 6rem;
+  display: grid;
+  place-items: center;
+}
+
+.board-header .nav-back {
+  top: 1rem;
+  left: 1rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.8rem;
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--action);
+  font-size: max(14px, 0.9rem);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.feedback strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.feedback span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.feedback:hover, .feedback:focus-visible {
+  color: var(--navy);
+}
+
+@media (max-width: 600px) {
+  .board-header {
+    padding-inline: 4.75rem;
+  }
+
+  .feedback {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 300px) {
+  .board-header {
+    padding: 3.5rem 0 0.5rem;
+  }
 }
 
 .top-info {

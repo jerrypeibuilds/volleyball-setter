@@ -15,6 +15,8 @@ let gameState = {
   isOriginalPosition: true,        // 是否显示原始站位
   attackZone: 4,                   // 接应的预定进攻号位（决定发球前采用哪套接发站位）
   attackOptionsOpen: false,
+  highlightKey: null,
+  highlightRole: '',
   customNames: {}                  // 用户自定义球员名字 (key: player-base-X)
 };
 
@@ -182,15 +184,13 @@ function renderPlayers() {
     // 如果元素不存在（页面首次加载），则创建
     let isNewElement = false;
     if (!playerDiv) {
-      playerDiv = document.createElement('div');
+      playerDiv = document.createElement('button');
+      playerDiv.type = 'button';
       playerDiv.id = player.id; // 使用唯一 ID
       container.appendChild(playerDiv);
       isNewElement = true;
     }
 
-    // 更新类名（处理颜色变化）
-    playerDiv.className = `player ${player.role === 'setter' ? 'player-setter' : 'player-other'}`;
-    
     // 如果是首次渲染或新元素，暂时禁用 transition 以避免从 (0,0) 飞过来的动画
     if (isFirstRender || isNewElement) {
       playerDiv.style.transition = 'none';
@@ -212,54 +212,78 @@ function renderPlayers() {
       playerDiv.style.top = coords.y + '%';
     }
     
-    // 更新内容（使用自定义名字，否则用默认名字）
-    // nameKey：后排副攻被自由人替换，统一用 libero 身份；其余用各自身份
-    const nameKey = player.nameKey || player.id;
-    const defaultName = player.name;
-    const displayName = gameState.customNames[nameKey] || defaultName;
-
-    playerDiv.innerHTML = `
-      <div class="player-content">
-        <span class="player-number">${player.position}</span>
-        <span class="player-role">${displayName}</span>
-      </div>
-    `;
-
-    // 单击进入编辑模式（改成真实球员姓名，移动端单点即可）
-    playerDiv.onclick = function(e) {
-      e.stopPropagation();
-      const roleSpan = playerDiv.querySelector('.player-role');
-      if (!roleSpan || playerDiv.querySelector('.player-name-input')) return;
-
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.maxLength = 5;
-      input.className = 'player-name-input';
-      input.value = gameState.customNames[nameKey] || defaultName;
-
-      roleSpan.replaceWith(input);
-      input.focus();
-      input.select();
-
-      input.addEventListener('blur', function() {
-        const newName = input.value.trim().slice(0, 5);
-        if (newName) {
-          gameState.customNames[nameKey] = newName;
-        } else {
-          delete gameState.customNames[nameKey];
-        }
-        saveCustomNames();
-        const span = document.createElement('span');
-        span.className = 'player-role';
-        span.textContent = gameState.customNames[nameKey] || defaultName;
-        input.replaceWith(span);
-      });
-
-      input.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') input.blur();
-      });
+    const key = player.nameKey || player.id;
+    const label = gameState.customNames[key] || player.name;
+    const selected = gameState.highlightKey === key;
+    playerDiv.className = 'player ' + (selected ? 'player-highlighted' : 'player-other');
+    playerDiv.setAttribute('aria-pressed', String(selected));
+    playerDiv.setAttribute('aria-label', label);
+    playerDiv.dataset.key = key;
+    const text = document.createElement('span');
+    text.className = 'player-role';
+    text.textContent = label;
+    const units = Array.from(label).reduce((n, c) => n + (/[^\x00-\x7f]/.test(c) ? 1 : 0.69), 0);
+    text.style.fontSize = Math.min(1.5, 4.45 / Math.max(1, units)) + 'em';
+    playerDiv.replaceChildren(text);
+    playerDiv.onclick = () => {
+      gameState.highlightKey = gameState.highlightKey === key ? null : key;
+      gameState.highlightRole = gameState.highlightKey ? player.name : '';
+      renderPlayers();
     };
   });
+  renderPlayerTools();
+}
+
+function renderPlayerTools() {
+  const selection = gameState.highlightKey;
+  const hint = document.getElementById('player-hint');
+  const details = document.getElementById('selection-details');
+  const editor = document.getElementById('rename-form');
+  editor.hidden = true;
+  hint.hidden = !!selection;
+  details.hidden = !selection;
+  if (!selection) return;
+
+  const current = gameState.players.find(p => p.nameKey === selection);
+  const label = gameState.customNames[selection] || gameState.highlightRole;
+  const cap = document.getElementById('selection-name');
+  cap.textContent = label;
+  const offCourt = document.getElementById('off-court');
+  offCourt.hidden = !!current;
+  document.getElementById('clear-highlight').onclick = () => {
+    gameState.highlightKey = null;
+    gameState.highlightRole = '';
+    renderPlayers();
+  };
+  const rename = document.getElementById('rename-player');
+  const input = document.getElementById('name-input');
+  function cancelEdit() {
+    editor.hidden = true;
+    details.hidden = false;
+    rename.focus({preventScroll:true});
+  }
+  rename.onclick = () => {
+    details.hidden = true;
+    editor.hidden = false;
+    input.value = label;
+    input.placeholder = gameState.highlightRole;
+    input.focus({preventScroll:true});
+    input.select();
+  };
+  editor.onsubmit = event => {
+    event.preventDefault();
+    if (selection !== gameState.highlightKey) return;
+    const newName = input.value.trim().slice(0,5);
+    if (newName && newName !== gameState.highlightRole) gameState.customNames[selection] = newName;
+    else delete gameState.customNames[selection];
+    saveCustomNames();
+    renderPlayers();
+    rename.focus({preventScroll:true});
+  };
+  document.getElementById('cancel-name').onclick = cancelEdit;
+  input.onkeydown = event => {
+    if (event.key === 'Escape' && !event.isComposing) cancelEdit();
+  };
 }
 
 /**

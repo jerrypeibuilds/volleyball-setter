@@ -248,7 +248,7 @@ function prevRotation(currentRotation) {
  * @returns {array} 球员位置数组
  */
 function getAllPlayersPositions(rotation) {
-  const setterPos = getSetterPosition(rotation);
+  getSetterPosition(rotation);
   
   // 第1轮的基础配置（图片中的布局）：
   // 1号位：二传，2号位：主攻，3号位：副攻
@@ -295,21 +295,6 @@ function getAllPlayersPositions(rotation) {
       }
     }
     
-    const isSetterPos = (pos === setterPos);
-    
-    // ⚡️ 颜色规则调整：
-    // 1. 二传：不再特殊高亮，改用普通颜色 (gray)
-    // 2. 主攻：在前排时高亮 (yellow)，后排时普通 (gray)
-    // 3. 其他：普通颜色 (gray)
-    
-    let isHighlight = false;
-    
-    // 如果角色是"主攻" (basePos 2 或 5) 且 在前排 (2,3,4号位) -> 高亮
-    if ((basePos === 2 || basePos === 5) && [2, 3, 4].includes(pos)) {
-      isHighlight = true;
-    }
-    
-    // 获取实际站位坐标（如果配置了ACTUAL_POSITIONS，否则使用标准坐标）
     let actualCoords = POSITION_COORDS[pos];
     if (ACTUAL_POSITIONS[rotation] && ACTUAL_POSITIONS[rotation][pos]) {
       actualCoords = ACTUAL_POSITIONS[rotation][pos];
@@ -326,9 +311,7 @@ function getAllPlayersPositions(rotation) {
       id: `player-base-${basePos}`,
       nameKey: nameKey,
       position: pos,
-      role: isHighlight ? 'setter' : 'other', 
       name: roleName,
-      color: isHighlight ? 'var(--hitter)' : 'var(--player)',
       coords: actualCoords
     });
   }

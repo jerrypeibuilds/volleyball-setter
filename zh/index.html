@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://jerrypeibuilds.github.io/volleyball-setter/">
   <link rel="alternate" hreflang="x-default" href="https://jerrypeibuilds.github.io/volleyball-setter/">
 
-  <link rel="stylesheet" href="../css/style.css?v=eb15064329">
+  <link rel="stylesheet" href="../css/style.css?v=b5e8370f02">
 </head>
 <body>
   <!-- 首页 -->
@@ -253,7 +253,19 @@
       -->
 
       <!-- 改名提示 -->
-      <div class="edit-hint">💡 点击任意球员，可改成真实姓名</div>
+      <div class="player-tools" id="player-tools">
+        <span id="player-hint">点球员可高亮或改名</span>
+        <div id="selection-details" hidden>
+          <span class="chosen-player" aria-live="polite"><strong id="selection-name"></strong><span id="off-court" hidden>场下</span></span>
+          <button id="rename-player" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 15L16.5 2.5a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z"/></svg>改名</button>
+          <button id="clear-highlight" type="button">取消高亮</button>
+        </div>
+        <form id="rename-form" hidden>
+          <input id="name-input" aria-label="球员姓名" maxlength="5" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button id="save-name" type="submit">保存</button>
+          <button id="cancel-name" type="button">取消</button>
+        </form>
+      </div>
 
       <!-- 控制按钮 -->
       <div class="control-panel">
@@ -322,7 +334,7 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="js/rotation.js?v=d7f25543b3"></script>
-  <script src="js/app.js?v=99e0715815"></script>
+  <script src="js/rotation.js?v=dfced60ee8"></script>
+  <script src="js/app.js?v=36bc6c1ff8"></script>
 </body>
 </html>

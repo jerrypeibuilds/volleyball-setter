@@ -72,7 +72,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=eb15064329">
+  <link rel="stylesheet" href="css/style.css?v=b5e8370f02">
 </head>
 <body>
   <!-- Home Page -->
@@ -118,7 +118,7 @@
           <li>Tap <strong>Start</strong> to open the court.</li>
           <li>Use <strong>Prev / Next</strong> to step through all six rotations.</li>
           <li>Select <strong>Move</strong> to see the serve-receive formation before the opposing server contacts the ball.</li>
-          <li><strong>Tap any player to rename them</strong> with your real roster — your names are saved on your device.</li>
+          <li><strong>Tap a player to highlight them, then select Rename</strong> to enter their name.</li>
           <li>Choose <strong>English or 中文</strong> in the top-right corner of the home page before you start.</li>
         </ol>
 
@@ -321,7 +321,19 @@
       </div>
 
       <!-- Rename hint -->
-      <div class="edit-hint">💡 Tap any player to set a real name</div>
+      <div class="player-tools" id="player-tools">
+        <span id="player-hint">Tap a player to highlight or rename</span>
+        <div id="selection-details" hidden>
+          <span class="chosen-player" aria-live="polite"><strong id="selection-name"></strong><span id="off-court" hidden>Off court</span></span>
+          <button id="rename-player" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 15L16.5 2.5a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z"/></svg>Rename</button>
+          <button id="clear-highlight" type="button">Clear</button>
+        </div>
+        <form id="rename-form" hidden>
+          <input id="name-input" aria-label="Player name" maxlength="5" autocomplete="off" spellcheck="false" enterkeyhint="done">
+          <button id="save-name" type="submit">Save</button>
+          <button id="cancel-name" type="button">Cancel</button>
+        </form>
+      </div>
 
       <div class="control-panel">
         <div class="button-row">
@@ -381,7 +393,7 @@
     </div>
   </div>
 
-  <script src="js/rotation.js?v=b8b3d718b3"></script>
-  <script src="js/app.js?v=0aa62eabe9"></script>
+  <script src="js/rotation.js?v=1ea7b1b0ba"></script>
+  <script src="js/app.js?v=3a4ecec773"></script>
 </body>
 </html>

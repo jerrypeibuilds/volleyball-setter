@@ -857,71 +857,110 @@ body {
   transition: all 0.6s ease-in-out; /* 平滑移动到发球前的接发站位，避免越过目标位置 */
 }
 
-.player-content {
+/* Use the old hint line for actions, keeping court controls stationary. */
+.court-wrapper { margin-bottom: 0.4rem; }
+.player {
+  appearance: none;
+  font: inherit;
+  font-size: 1rem;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: top 0.6s ease-in-out, left 0.6s ease-in-out, background-color 150ms ease, box-shadow 150ms ease, transform 90ms ease;
+}
+.player:focus-visible, .player-tools button:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+.player:active { transform: translate(-50%,-50%) scale(.95); }
+.player-role {
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.player-other, .player-highlighted {
+  border: 3px solid #fff;
+  box-shadow: 0 0.2rem 0.5rem rgba(28, 56, 76, .22);
+}
+.player-other { background: var(--player); }
+.player-highlighted {
+  background: var(--hitter);
+  z-index: 25;
+  box-shadow: 0 0.16rem 0.5rem rgba(87, 63, 25, .22);
+}
+.player-highlighted .player-role { color: var(--navy); }
+.player-tools {
+  width: 100%;
+  max-width: 37.5rem;
+  min-height: max(54px, 3.75rem);
+  font-size: max(14px, 1rem);
+  color: var(--action);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.55rem;
+}
+.player-tools [hidden] { display: none !important; }
+#player-hint { text-align: center; color: #426078; }
+#selection-details, #rename-form, .chosen-player, .player-tools button {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  cursor: pointer;              /* ⚡️ 提示可点击改名 */
 }
-
-/* 改名提示条 */
-.edit-hint {
-  text-align: center;
-  font-size: 1.1rem;
-  color: var(--action);
-  margin: 0.5rem auto 0;
-  opacity: 0.9;
-  user-select: none;
-}
-
-.player-number {
-  display: none;                /* 隐藏数字 */
-}
-
-.player-role {
-  font-size: 1.5rem;            /* ⚡️ 调小以容纳3字标签（大主攻/小主攻），避免换行 */
-  font-weight: bold;            /* 加粗：让角色名更清晰 */
-  color: #FFFFFF;
-  text-align: center;           /* 文字居中 */
-  white-space: nowrap;          /* ⚡️ 强制单行，3字标签不换行 */
-}
-
-.player-name-input {
-  width: 4.5rem;                /* ⚡️ 加宽：容纳真实姓名（最多5字符） */
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
-  color: #FFFFFF;
-  font-size: 1.5rem;            /* ⚡️ 与 player-role 一致 */
-  font-weight: bold;
-  text-align: center;
-  outline: none;
-  padding: 0;
-  caret-color: #FFFFFF;
-}
-
-/* 前排主攻使用沙金，深色文字在浅色圆钮上保持清晰。 */
-.player-setter {
+#selection-details, #rename-form { gap: clamp(3px, 1.5vw, 12px); }
+.chosen-player { color: var(--navy); gap: 0.42rem; }
+.chosen-player::before {
+  content: "";
+  width: .72em;
+  height: .72em;
+  border-radius: 50%;
   background: var(--hitter);
-  border: 3px solid white;
-  box-shadow: 0 0.2rem 0.6rem rgba(33, 54, 68, 0.2);
-  z-index: 25;
 }
-
-.player-setter .player-role,
-.player-setter .player-name-input {
+#off-court { font-size: .88em; color: #516a7f; }
+.player-tools button {
+  font: inherit;
+  font-weight: 600;
+  gap: 0.35em;
+  border: 0;
+  color: var(--action);
+  cursor: pointer;
+  background: transparent;
+  border-radius: 10px;
+  padding-inline: clamp(7px, 1.8vw, 13px);
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#clear-highlight, #cancel-name {color: #50677a; font-weight: 500;}
+.player-tools button:active { background: #d9e5ed; }
+#name-input {
+  font: inherit;
+  font-size: max(16px, 1rem);
+  text-align: center;
+  width: min(34vw, 10rem);
+  padding: 7px;
+  border: 1px solid #a9bccb;
+  border-radius: 9px;
   color: var(--navy);
-  caret-color: var(--navy);
+  background: white;
 }
-
-/* 其他球员 */
-.player-other {
-  /* ⚡️ 改为深蓝灰色渐变，增加对比度 */
-  background: var(--player);
-  box-shadow: 0 0.25rem 0.75rem rgba(55, 71, 79, 0.3);
-  border: 3px solid #fff;       /* ⚡️ 增加白边，提升质感 */
+#name-input:focus { outline: 2px solid #517a98; }
+#save-name {color:white;background:var(--action);min-height:40px;}
+@media (hover:hover) and (pointer:fine){
+  .player:hover { box-shadow: 0 0 0 2px #7d99ac, 0 4px 12px #19384a38; }
+  .player-tools button:hover { background: #e1e9ef; }
 }
+@media (max-width: 480px) {
+  .player { width: min(5.5rem,16vw); height:min(5.5rem,16vw); font-size:min(1rem,2.9vw); }
+}
+@media (max-width: 355px) {
+  #selection-details {font-size:13px;gap:2px;}
+  .chosen-player { gap: 4px; }
+  .chosen-player::before { display:none; }
+}
+@media (prefers-reduced-motion: reduce) { .player { transition: none; } }
 
 /* 位置区域标注（背景数字，固定在场地上） */
 .position-label {

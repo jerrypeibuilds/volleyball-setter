@@ -13,7 +13,7 @@ let gameState = {
   players: [],                     // 所有球员数据
   isAnimating: false,              // 是否正在播放动画
   isOriginalPosition: true,        // 是否显示原始站位
-  attackZone: 4,                   // 接应在发球击球后的跑位目标
+  attackZone: 4,                   // 接应的预定进攻号位（决定发球前采用哪套接发站位）
   attackOptionsOpen: false,
   customNames: {}                  // 用户自定义球员名字 (key: player-base-X)
 };
@@ -288,16 +288,16 @@ function updateUI() {
   const attackControl = document.getElementById('attack-control');
   attackControl.hidden = !gameState.isOriginalPosition || gameState.setterPosition !== 1;
   const expanded = gameState.attackOptionsOpen;
-  document.getElementById('serve-indicator').setAttribute('aria-expanded', String(expanded));
+  const serveIndicator = document.getElementById('serve-indicator');
+  serveIndicator.setAttribute('aria-expanded', String(expanded));
+  serveIndicator.textContent = gameState.attackZone === 2 ? 'Opposite to 2' : 'Opposite stays 4';
   const options = document.getElementById('attack-options');
   options.hidden = !expanded;
   options.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(Number(button.dataset.zone) === gameState.attackZone));
   });
   const phaseLabel = document.getElementById('actual-pos-label');
-  phaseLabel.textContent = gameState.setterPosition === 1
-    ? phaseLabel.dataset.afterServe
-    : phaseLabel.dataset.receive;
+  phaseLabel.textContent = phaseLabel.dataset.receive;
   phaseLabel.style.display = gameState.isOriginalPosition ? 'none' : 'inline';
 
   // 更新按钮状态

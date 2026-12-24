@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="帮助排球教练查看六轮站位，向队员演示发球后的跑位。">
+  <meta name="description" content="帮助排球教练查看六轮轮转与对方发球前的接发球站位。">
   <title>排球轮转板</title>
 
   <!-- Canonical & language alternates -->
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://jerrypeibuilds.github.io/volleyball-setter/">
   <link rel="alternate" hreflang="x-default" href="https://jerrypeibuilds.github.io/volleyball-setter/">
 
-  <link rel="stylesheet" href="../css/style.css?v=9ebe3a7243">
+  <link rel="stylesheet" href="../css/style.css?v=73c645844e">
 </head>
 <body>
   <!-- 首页 -->
@@ -213,13 +213,13 @@
           <span class="rotation-label">当前轮次：</span>
           <span class="rotation-value" id="rotation-display">第 1 轮</span>
           <div class="attack-control" id="attack-control" hidden>
-            <button type="button" class="serve-icon" id="serve-indicator" aria-expanded="false" aria-controls="attack-options" onclick="toggleAttackOptions()">反轮</button>
+            <button type="button" class="serve-icon" id="serve-indicator" aria-expanded="false" aria-controls="attack-options" onclick="toggleAttackOptions()">反轮 · 攻4</button>
             <div class="attack-options" id="attack-options" role="group" aria-label="接应进攻位置" hidden>
               <button type="button" data-zone="4" aria-pressed="false" onclick="setAttackZone(4)">留在 4 号位</button>
               <button type="button" data-zone="2" aria-pressed="false" onclick="setAttackZone(2)">跑到 2 号位</button>
             </div>
           </div>
-          <span class="actual-pos-label" id="actual-pos-label" data-after-serve="发球击球后跑位" data-receive="实际接发球站位" style="display: none;">实际接发球站位</span>
+          <span class="actual-pos-label" id="actual-pos-label" data-receive="实际接发球站位" title="对方发球前的接发球准备站位" style="display: none;">实际接发球站位</span>
         </div>
       </div>
 
@@ -322,7 +322,7 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="js/rotation.js?v=42d3145326"></script>
-  <script src="js/app.js?v=cf41416d0b"></script>
+  <script src="js/rotation.js?v=d7f25543b3"></script>
+  <script src="js/app.js?v=16624f1787"></script>
 </body>
 </html>

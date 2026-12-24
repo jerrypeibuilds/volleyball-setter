@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://jerrypeibuilds.github.io/volleyball-setter/">
   <link rel="alternate" hreflang="x-default" href="https://jerrypeibuilds.github.io/volleyball-setter/">
 
-  <link rel="stylesheet" href="../css/style.css?v=73c645844e">
+  <link rel="stylesheet" href="../css/style.css?v=eb15064329">
 </head>
 <body>
   <!-- 首页 -->
@@ -211,7 +211,7 @@
       <div class="top-info">
         <div class="rotation-info">
           <span class="rotation-label">当前轮次：</span>
-          <span class="rotation-value" id="rotation-display">第 1 轮</span>
+          <button type="button" class="rotation-value" id="rotation-display" aria-haspopup="dialog" aria-expanded="false" aria-controls="start-pos-modal">第 1 轮</button>
           <div class="attack-control" id="attack-control" hidden>
             <button type="button" class="serve-icon" id="serve-indicator" aria-expanded="false" aria-controls="attack-options" onclick="toggleAttackOptions()">反轮 · 攻4</button>
             <div class="attack-options" id="attack-options" role="group" aria-label="接应进攻位置" hidden>
@@ -281,11 +281,11 @@
   </div>
 
   <!-- 开轮位置选择模态框 -->
-  <div id="start-pos-modal" class="modal">
+  <div id="start-pos-modal" class="modal" role="dialog" aria-labelledby="start-pos-title">
     <div class="modal-content modal-picker">
       <div class="modal-header">
         <span class="modal-icon">⚙️</span>
-        <span class="modal-title">设置起始位置</span>
+        <span class="modal-title" id="start-pos-title">设置起始位置</span>
         <span class="close-modal" onclick="closeStartPosModal()">×</span>
       </div>
       <div class="modal-body picker-body">
@@ -323,6 +323,6 @@
 
   <!-- JavaScript -->
   <script src="js/rotation.js?v=d7f25543b3"></script>
-  <script src="js/app.js?v=16624f1787"></script>
+  <script src="js/app.js?v=99e0715815"></script>
 </body>
 </html>

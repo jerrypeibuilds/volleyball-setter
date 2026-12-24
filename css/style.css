@@ -503,52 +503,142 @@ body {
   color: #c5d5df;
 }
 
-.rotation-value {
-  font-size: 2.25rem;
-  font-weight: bold;
+/* Only the active selectors have a chevron and press feedback. */
+.rotation-value,
+.serve-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  min-height: 44px;
+  border: 0;
+  padding: 0 0.25rem;
+  border-radius: 0.5rem;
+  margin-left: 0.8rem;
+  background: transparent;
   color: #f6f9fb;
-  margin-left: 1rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  appearance: none;
+  touch-action: manipulation;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.rotation-value:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
 }
 
 .attack-control:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-left: 1rem;
+  display: contents;
 }
 
 .serve-icon {
-  font: inherit;
-  font-size: 1.75rem;
-  font-weight: bold;
+  font-size: 1.55rem;
   color: #deebf3;
-  background: transparent;
-  border: 0;
-  border-bottom: 2px dashed currentColor;
-  cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
-.serve-icon:hover,
-.serve-icon[aria-expanded="true"] {
-  transform: scale(1.1);
+.rotation-value:enabled,
+.serve-icon {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rotation-value:enabled::after,
+.serve-icon::after {
+  content: "";
+  width: clamp(7px, 0.55rem, 10px);
+  height: clamp(7px, 0.55rem, 10px);
+  border: solid #aec5d8;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-16%) rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.rotation-value[aria-expanded="true"]::after,
+.serve-icon[aria-expanded="true"]::after {
+  transform: translateY(16%) rotate(225deg);
+}
+
+.rotation-info button:focus-visible {
+  outline: 2px solid #cadeef;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rotation-value:enabled:hover,
+  .serve-icon:hover {
+    color: #fff;
+    transform: scale(1.045);
+  }
+}
+
+.rotation-value:enabled:active,
+.serve-icon:active {
+  transform: scale(0.96);
+  transition-duration: 70ms;
 }
 
 .attack-options:not([hidden]) {
-  display: grid;
-  gap: 0.25rem;
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
 }
 
 .attack-options button {
-  padding: 0.35rem 0.75rem;
-  min-height: 32px;
+  padding: 0.4rem 1rem;
+  min-height: 44px;
   border: 1px solid #bacbd6;
   border-radius: 0.6rem;
   background: white;
   color: var(--navy);
   font: inherit;
+  font-size: max(14px, 1rem);
   font-weight: 600;
   cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .rotation-info {
+    padding: 0.85rem 0.5rem;
+    column-gap: clamp(8px, 4vw, 22px);
+    row-gap: 0.4rem;
+  }
+
+  .rotation-label {
+    display: none;
+  }
+
+  .rotation-value, .serve-icon, .rotation-info .actual-pos-label {
+    margin-left: 0;
+  }
+
+  .rotation-value {
+    font-size: clamp(18px, 5.9vw, 26px);
+  }
+
+  .serve-icon, .rotation-info .actual-pos-label {
+    font-size: clamp(15px, 4.7vw, 21px);
+    letter-spacing: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotation-info button,
+  .rotation-info button::after {
+    transition: none;
+  }
+  .rotation-info .rotation-value:enabled:is(:active, :hover),
+  .rotation-info .serve-icon:is(:active, :hover) {
+    transform: none;
+    background-color: #ffffff16;
+  }
 }
 
 .attack-options button[aria-pressed="true"] {
@@ -977,19 +1067,6 @@ body {
   border-radius: 12px; /* 更圆润 */
   box-shadow: 0 4px 10px rgba(33, 66, 89, 0.3);
   margin-top: 1rem;
-}
-
-/* 可点击的标题样式 */
-.rotation-value.clickable {
-  cursor: pointer;
-  border-bottom: 2px dashed currentColor;
-  transition: all 0.3s ease;
-}
-
-.rotation-value.clickable:hover {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
-  transform: scale(1.05);
 }
 
 /* ========== 控制面板 ========== */

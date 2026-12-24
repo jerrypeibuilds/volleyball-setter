@@ -273,13 +273,13 @@ function updateUI() {
     
     // ⚡️ 交互逻辑：如果是第1轮，允许点击设置起始位置
     if (gameState.currentRotation === 1 && !gameState.isAnimating) {
-      rotationDisplay.classList.add('clickable');
+      rotationDisplay.disabled = false;
       rotationDisplay.onclick = function() {
         showStartPosModal();
       };
       rotationDisplay.title = "Click to set setter's starting position";
     } else {
-      rotationDisplay.classList.remove('clickable');
+      rotationDisplay.disabled = true;
       rotationDisplay.onclick = null;
       rotationDisplay.title = "";
     }
@@ -461,6 +461,7 @@ function toggleAttackOptions() {
 
 function setAttackZone(zone) {
   gameState.attackZone = zone;
+  gameState.attackOptionsOpen = false;
   updateUI();
 }
 
@@ -472,6 +473,7 @@ function showStartPosModal() {
   const modal = document.getElementById('start-pos-modal');
   if (modal) {
     modal.classList.add('show');
+    document.getElementById('rotation-display').setAttribute('aria-expanded', 'true');
     
     // 初始化滚轮位置
     initWheelPosition();
@@ -482,6 +484,7 @@ function closeStartPosModal() {
   const modal = document.getElementById('start-pos-modal');
   if (modal) {
     modal.classList.remove('show');
+    document.getElementById('rotation-display').setAttribute('aria-expanded', 'false');
   }
 }
 

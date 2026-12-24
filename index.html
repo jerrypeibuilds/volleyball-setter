@@ -72,7 +72,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=73c645844e">
+  <link rel="stylesheet" href="css/style.css?v=eb15064329">
 </head>
 <body>
   <!-- Home Page -->
@@ -293,7 +293,7 @@
       <div class="top-info">
         <div class="rotation-info">
           <span class="rotation-label">Rotation: </span>
-          <span class="rotation-value" id="rotation-display">Round 1</span>
+          <button type="button" class="rotation-value" id="rotation-display" aria-haspopup="dialog" aria-expanded="false" aria-controls="start-pos-modal">Round 1</button>
           <div class="attack-control" id="attack-control" hidden>
             <button type="button" class="serve-icon" id="serve-indicator" aria-expanded="false" aria-controls="attack-options" onclick="toggleAttackOptions()">Opposite stays 4</button>
             <div class="attack-options" id="attack-options" role="group" aria-label="Opposite attack position" hidden>
@@ -346,11 +346,11 @@
   </div>
 
   <!-- Starting Position Modal -->
-  <div id="start-pos-modal" class="modal">
+  <div id="start-pos-modal" class="modal" role="dialog" aria-labelledby="start-pos-title">
     <div class="modal-content modal-picker">
       <div class="modal-header">
         <span class="modal-icon">⚙️</span>
-        <span class="modal-title">Set Starting Position</span>
+        <span class="modal-title" id="start-pos-title">Set Starting Position</span>
         <span class="close-modal" onclick="closeStartPosModal()">×</span>
       </div>
       <div class="modal-body picker-body">
@@ -382,6 +382,6 @@
   </div>
 
   <script src="js/rotation.js?v=b8b3d718b3"></script>
-  <script src="js/app.js?v=92fc999ca2"></script>
+  <script src="js/app.js?v=0aa62eabe9"></script>
 </body>
 </html>
